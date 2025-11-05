@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz html</title>
+    <style>
+        html,body{
+            padding: 10px;
+            margin: 0;
+        }
+        body{
+            justify-content: space-between;
+        }
+        body,#startScreen{
+            background-color: #f3f3f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            width: 100%;
+            padding: 0;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        }  
+         h1,.detail-box span:first-child{
+            font-size: 4.5rem;
+        }
+        #startScreen{
+            min-height: max-content;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .js{
+            background-color: #f7df1e;
+            margin:10px;
+            padding: 40px 3px 0 25px;
+            font-family:  'Futura', sans-serif;
+        }
+        #start-button, #next-button,#submit-button,#restart-button{
+            padding: 10px;
+            width: 70%;
+            border: none;
+            background-color: rgb(2, 2, 2);
+            color: #fff;
+            font-size: large;
+            cursor: pointer;
+            transition: transform 0.3s ease-in-out;
+
+        }
+        #next-button,#submit-button{
+            width: 20%;
+        }
+        #submit-button{
+            background-color: #f7df1e;
+            color: #3d3b3b;
+        }
+        #start-button:hover,#start-button:active,#next-button:hover,#next-button:active,#submit-button:hover,#submit-button:active{
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+        }
+        .tester{
+            margin-top: -10px;
+            margin-bottom: 50px;
+        }
+        p{
+            color: #3d3b3b;
+        }
+          .question p{
+            color: black;
+            font-size: 1.2rem;
+          }
+        .question{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #fdfbfb;
+            padding: 10px;
+              width: 95%;
+              gap: 10px;
+        }
+         .question-div{
+            display: grid;
+            grid-template-columns: repeat(2,50%);
+            width: 90%;
+         }
+         .question-div div{
+            display:flex;
+            padding: 10px;
+            align-items: center;
+            
+         }
+        .noDisplay{
+                display: none!important;
+        }
+         #questions{
+            width: 99%;
+            height: 80vh;
+            overflow: visible scroll;
+            flex-direction: column;
+            justify-content: space-between;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 60px;
+         }
+         .green-congrat{
+            text-align: center;
+            color: #008000;
+         }
+         .yellow-congrat{
+            text-align: center;
+            color: #ffc107;
+         }
+         .red-congrat{
+            text-align: center;
+            color: #dc3545;
+         }
+         .detail{
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            min-width: 90%;
+           height: fit-content;
+
+         }
+         .detail-box{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            margin: 10px;
+            background-color: #fff;
+            width: 25%;
+            text-wrap: nowrap;
+         }
+        .congrat{
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .congrat p{
+            font-size:1.2rem;
+            font-weight: bolder;
+            margin-top: -50px;
+            margin: 10px;
+
+        }
+        #score{
+            margin-bottom: 70px;
+             display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #restart-button{
+            margin: 10px;
+        }
+        .correction{
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #3d3b3b;
+            /* margin-top: 550px; */
+            text-decoration: underline;
+            color: #008000;
+        }
+        #timer{
+            font-size: 2.2rem;
+            color: #3d3b3b;
+            padding: 10px;
+            background-color: #f7df1e;
+            position: absolute;
+            top: -5px;
+        }
+        label{
+            cursor: pointer;
+            padding: 8px;
+            transition: border 0.3s ease-in-out, padding 0.3s ease-in-out;
+            border: 1px solid transparent;
+        }
+        .option-div:has(input:checked){
+            background-color: #ffc1078f;
+        }
+        @media screen and (max-width:575.98px) {
+            button{
+                min-width: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div id="startScreen">
+            <h1>Quizz <span class="js">JS</span></h1>
+            <p class="tester">Tester vos connaissances avec cet interressant quiz en JavaScript</p>
+            <button type="button" id="start-button">Commencer</button>
+        </div>
+        
+        <section id="score" class="noDisplay">
+            <div class="congrat">
+                <h1  id="mention"></h1>
+                <p>votre score: <span id="point"></span></p>
+            </div>
+            <div class="detail">
+                <div class="detail-box">
+                    <span id="nombreQuestion"></span>
+                    <span>Questions</span>
+                </div>
+                <div class="detail-box">
+                    <span id="bonneReponse"></span>
+                    <span>Bonne réponse(s)</span>
+                </div>
+                <div class="detail-box">
+                    <span id="mauvaiseReponse"></span>
+                    <span>Mauvaise réponse(s)</span>
+                </div>
+            </div>
+            <button type="button" id="restart-button" class="noDisplay" >Recommencer</button>   
+            <h2 class="correction">Correction</h2>
+        </section>
+        
+        <section id="questions" class="noDisplay">
+            <span id="timer"></span>
+            <!--ici seront inséré les questions du quizz par mon javascript  -->
+        </section>
+        <button type="button" id="next-button" class="noDisplay">suivant</button>
+        <button type="button" id="submit-button" class="noDisplay">soumettre</button>
+    </main>
+    <!-- <script  type="module" src="question.js"></script> -->
+    <script type="module" >
+        
+        /*énorme database*/
+        const quizQuestions = [
+    {
+        niveau: "débutant",
+        numero: 1,
+        question: "Quel mot-clé permet de déclarer une variable en JavaScript ?",
+        choixMultiple: ["var", "let", "const", "Toutes ces réponses"],
+        reponseCorrecte: 3
+    },
+    {
+        niveau: "débutant",
+        numero: 2,
+        question: "Quelle méthode permet d'afficher un message dans la console ?",
+        choixMultiple: ["console.print()", "console.log()", "print()", "display()"],
+        reponseCorrecte: 1
+    },
+    {
+        niveau: "débutant",
+        numero: 3,
+        question: "Comment écrit-on une condition 'si' en JavaScript ?",
+        choixMultiple: ["if", "when", "case", "condition"],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "débutant",
+        numero: 4,
+        question: "Quel opérateur permet de comparer l'égalité en valeur ET en type ?",
+        choixMultiple: ["==", "===", "=", "!="],
+        reponseCorrecte: 1
+    },
+    {
+        niveau: "intermédiaire",
+        numero: 5,
+        question: "Que retourne Array.map() ?",
+        choixMultiple: [
+            "Un nouveau tableau modifié",
+            "Le premier élément du tableau",
+            "La longueur du tableau",
+            "Un booléen"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "intermédiaire",
+        numero: 6,
+        question: "Qu'est-ce qu'une closure en JavaScript ?",
+        choixMultiple: [
+            "Une fonction qui a accès au scope parent",
+            "Une méthode pour fermer une fenêtre",
+            "Un type de variable",
+            "Une erreur de syntaxe"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "intermédiaire",
+        numero: 7,
+        question: "Comment gère-t-on les promesses en JavaScript ?",
+        choixMultiple: [
+            "Avec try/catch",
+            "Avec .then() et .catch()",
+            "Avec async/await",
+            "Les deux dernières réponses"
+        ],
+        reponseCorrecte: 3
+    },
+    {
+        niveau: "intermédiaire",
+        numero: 8,
+        question: "Quelle est la différence entre let et var ?",
+        choixMultiple: [
+            "let a une portée de bloc, var a une portée de fonction",
+            "Il n'y a pas de différence",
+            "var est plus récent que let",
+            "let ne peut pas être réaffecté"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "expert",
+        numero: 9,
+        question: "Qu'est-ce que le hoisting en JavaScript ?",
+        choixMultiple: [
+            "Un mécanisme de levée des déclarations",
+            "Une fonction pour soulever des éléments",
+            "Un type d'opérateur",
+            "Une méthode de tri"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "expert",
+        numero: 10,
+        question: "Qu'est-ce que l'event loop ?",
+        choixMultiple: [
+            "Un mécanisme qui gère l'exécution du code asynchrone",
+            "Une boucle infinie",
+            "Un type d'événement",
+            "Une méthode pour écouter les événements"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "expert",
+        numero: 11,
+        question: "Quelle est la différence entre == et === ?",
+        choixMultiple: [
+            "== compare que les valeurs, === compare valeurs et types",
+            "=== est plus rapide que ==",
+            "Il n'y a pas de différence",
+            "== est une nouvelle syntaxe"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "expert",
+        numero: 12,
+        question: "Qu'est-ce qu'un prototype en JavaScript ?",
+        choixMultiple: [
+            "Un mécanisme d'héritage",
+            "Un type de fonction",
+            "Une variable globale",
+            "Une méthode de débogage"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "débutant",
+        numero: 13,
+        question: "Comment commente-t-on une ligne en JavaScript ?",
+        choixMultiple: [
+            "// Ceci est un commentaire",
+            "/* Ceci est un commentaire */",
+            "# Ceci est un commentaire",
+            "-- Ceci est un commentaire"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "intermédiaire",
+        numero: 14,
+        question: "Que fait l'opérateur spread (...) ?",
+        choixMultiple: [
+            "Étend les éléments d'un tableau ou les propriétés d'un objet",
+            "Crée une copie profonde",
+            "Affiche du contenu",
+            "Concatène des tableaux"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+        niveau: "expert",
+        numero: 15,
+        question: "Qu'est-ce que le currying ?",
+        choixMultiple: [
+            "Une technique de transformation de fonctions",
+            "Un type de cuisine",
+            "Une méthode de tri",
+            "Une librairie JavaScript"
+        ],
+        reponseCorrecte: 0
+    },
+    {
+    niveau: "débutant",
+    numero: 16,
+    question: "Quel est le type de données pour les valeurs 'vrai' ou 'faux' ?",
+    choixMultiple: ["string", "boolean", "number", "object"],
+    reponseCorrecte: 1
+},
+{
+    niveau: "débutant",
+    numero: 17,
+    question: "Comment appelle-t-on le bloc de code d'une fonction ?",
+    choixMultiple: ["parentheses", "brackets", "braces", "quotes"],
+    reponseCorrecte: 2
+},
+{
+    niveau: "débutant",
+    numero: 18,
+    question: "Quelle méthode permet de transformer une chaîne JSON en objet JavaScript ?",
+    choixMultiple: ["JSON.stringify()", "JSON.parse()", "Object.toJSON()", "String.toObject()"],
+    reponseCorrecte: 1
+},
+{
+    niveau: "intermédiaire",
+    numero: 19,
+    question: "Quelle est la valeur de 'this' dans une fonction fléchée ?",
+    choixMultiple: [
+        "Le contexte global",
+        "L'objet qui l'appelle",
+        "Le contexte lexical englobant",
+        "undefined en mode strict"
+    ],
+    reponseCorrecte: 2
+},
+{
+    niveau: "intermédiaire",
+    numero: 20,
+    question: "Que retourne Array.filter() ?",
+    choixMultiple: [
+        "Le premier élément qui passe le test",
+        "Un nouveau tableau avec les éléments qui passent le test",
+        "Le nombre d'éléments qui passent le test",
+        "true si tous passent le test"
+    ],
+    reponseCorrecte: 1
+},
+{
+    niveau: "intermédiaire",
+    numero: 21,
+    question: "Quel symbole permet de déclarer un nom de variable privé dans une classe ?",
+    choixMultiple: ["#", "_", "@", "$"],
+    reponseCorrecte: 0
+},
+{
+    niveau: "expert",
+    numero: 22,
+    question: "Qu'est-ce que le 'Temporal Dead Zone' ?",
+    choixMultiple: [
+        "Une zone mémoire temporaire",
+        "La période où une variable let/const existe mais n'est pas encore accessible",
+        "Un bug de compilation",
+        "Une phase du garbage collector"
+    ],
+    reponseCorrecte: 1
+},
+{
+    niveau: "expert",
+    numero: 23,
+    question: "Quelle est la différence entre Object.freeze() et Object.seal() ?",
+    choixMultiple: [
+        "Aucune différence",
+        "freeze empêche tout changement, seal autorise la modification des valeurs existantes",
+        "seal empêche la suppression, freeze non",
+        "freeze ne fonctionne qu'en mode strict"
+    ],
+    reponseCorrecte: 1
+},
+{
+    niveau: "expert",
+    numero: 24,
+    question: "Dans Promise.all(), que se passe-t-il si une promesse est rejetée ?",
+    choixMultiple: [
+        "Les autres continuent",
+        "Promise.all attend qu'elles finissent quand même",
+        "Promise.all est immédiatement rejetée avec la raison du premier rejet",
+        "Elle retourne undefined"
+    ],
+    reponseCorrecte: 2
+},
+{
+    niveau: "expert",
+    numero: 25,
+    question: "Quel est le rôle du bit de 'sign' dans la représentation binaire des nombres en JavaScript ?",
+    choixMultiple: [
+        "Il indique si le nombre est entier ou flottant",
+        "Il détermine si le nombre est positif ou négatif",
+        "Il active le mode strict",
+        "Il n'existe pas en JavaScript"
+    ],
+    reponseCorrecte: 1
+}
+];
+        /*énorme database*/
+        
+        const startButton =  document.querySelector('#start-button');
+        const nextButton = document.getElementById('next-button');
+        const restartButton = document.querySelector('#restart-button');
+        const question = document.querySelectorAll('.question');
+        const questionSection = document.getElementById("questions")
+        const submitButton = document.getElementById('submit-button');
+        const mention =  document.querySelector('#mention');
+        const point = document.querySelector('#point');
+        const detailBox = document.querySelectorAll(".detail-box");
+        const scoreSection = document.querySelector('#score')
+        const timer = document.getElementById('timer');
+        const questionNumber = quizQuestions.length;
+        
+        let userResponse =[];
+        let counter =0;//variable trèes très importante pour le fonctionnement du quiz
+        let score=0;
+        startButton.addEventListener('click',()=>{
+            createNewQuestion(counter,true);
+            document.getElementById('startScreen').style.display = "none";
+            nextButton.classList.remove('noDisplay');
+            questionSection.classList.remove('noDisplay');
+            startTimer(200,timer);
+            counter++;
+            colorDivs();
+        }
+    );
+    let tim;
+    function startTimer(duration, display) {
+        let timer = duration, minutes, seconds;
+         tim = setInterval(function () {
+            minutes = parseInt(timer / 60, 10);
+            seconds = parseInt(timer % 60, 10);
+
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            display.textContent = minutes + ":" + seconds;
+
+            if (--timer < 0) {
+                timer = duration;
+                submitButton.click();
+                clearInterval(tim);
+            }
+        }, 1000);
+    }
+    function createNewQuestion(counter,scroll){
+        const level = quizQuestions[counter].niveau;
+        const questionText = quizQuestions[counter].question;
+        const options = quizQuestions[counter].choixMultiple;
+        let nextQuestionDiv = document.createElement('div');
+                nextQuestionDiv.classList.add("question");
+
+            let  nextQuestionLevel = document.createElement('p');
+                nextQuestionLevel.textContent =`Niveau: ${level}`;
+            let nextQuestion = document.createElement('p');
+                nextQuestion.textContent =`${counter+1}- ${questionText}`;
+            let nextQuestionOptions = document.createElement("div");
+            nextQuestion.insertAdjacentElement("beforebegin",nextQuestion);
+            nextQuestionOptions.innerHTML= `<div class="question-div">
+                                
+                                <div class = "option-div">
+                                    <input type="radio" name="reponse${counter}" class="reponse${counter}"><label>${options[0]}</label>                   
+                                </div>
+                                <div class = "option-div">
+                                    <input type="radio" name="reponse${counter}" class="reponse${counter}"><label>${options[1]}</label>                   
+                                </div>
+                                <div class = "option-div">
+                                    <input type="radio" name="reponse${counter}" class="reponse${counter}"><label>${options[2]}</label>                   
+                                </div>
+                                 <div class = "option-div">
+                                    <input type="radio" name="reponse${counter}" class="reponse${counter}"><label>${options[3]}</label>                   
+                                </div>
+                            </div>`
+                        
+                nextQuestionDiv.appendChild(nextQuestionLevel);
+                nextQuestionDiv.appendChild(nextQuestion);     
+                nextQuestionDiv.appendChild(nextQuestionOptions);
+                questionSection.appendChild(nextQuestionDiv);
+                if(scroll){
+                    questionSection.scrollTop = questionSection.scrollHeight;
+                }
+      };    
+    function saveAnswer(){
+       for(let i=0;i<=counter;i++){
+            const reponse = Array.from(document.querySelectorAll(`.reponse${i}`));
+             reponse.map((input)=>{
+                if(input.checked){
+                    userResponse[i]={
+                        question: i,
+                        answer: input.nextElementSibling.textContent,
+                        correctAnswer: quizQuestions[i].choixMultiple[quizQuestions[i].reponseCorrecte]                       
+                    }; 
+                };
+
+            });
+       }
+      };
+      function toggleButton(){
+        if(counter >= quizQuestions.length-1){
+                    nextButton.classList.add("noDisplay");
+                    submitButton.classList.remove("noDisplay");
+                }
+      }  
+      function wrapper(){
+        createNewQuestion(counter,true);
+        saveAnswer();
+        toggleButton();
+        colorDivs();
+        //increment counter
+        counter++;
+      }
+      nextButton.addEventListener("click",wrapper);
+      // correction du quizz et affichage des résultats
+    function calcScore(){
+         userResponse.map((res)=>{
+            if(res.answer=== res.correctAnswer){
+                score++;               
+            }
+         });
+    };
+    function displayScore(){
+        point.textContent = `${Math.round(score*(100/questionNumber))}%`;
+        document.querySelector("#nombreQuestion").textContent= `${questionNumber}`;
+        console.log(Math.round(score*(100/questionNumber)))
+        if(Math.round(score*(100/questionNumber))==0){
+            mention.textContent = "Nul 😢";
+            mention.classList.add("red-congrat");
+        }
+        if(Math.round(score*(100/questionNumber))<=25 && (Math.round(score*(100/questionNumber)>0))){
+            mention.textContent = "Passable 😐";
+            mention.classList.add("red-congrat")
+        }
+        else if(Math.round(score*(100/questionNumber))>25 && (Math.round(score*(100/questionNumber))<=50)){
+            mention.textContent = "Assez-bien 🙂";
+            mention.classList.add("yellow-congrat");
+        }
+        else if(Math.round(score*(100/questionNumber))>50 && (Math.round(score*(100/questionNumber))<=75)){
+            mention.textContent = "Bien 😊";
+            mention.classList.add("green-congrat")
+        }
+        else if(Math.round(score*(100/questionNumber))>75 && (Math.round(score*(100/questionNumber))<100)){
+            mention.textContent = "Très-bien 🫡";
+            mention.classList.add("green-congrat")
+        }
+        else if((Math.round(score*(100/questionNumber))>=100)){
+            mention.textContent = "Parfait 🤩";
+            mention.classList.add("green-congrat")
+        }
+        detailBox[1].firstElementChild.textContent= `${score}`;
+        detailBox[2].firstElementChild.textContent= `${questionNumber-score}`;
+        scoreSection.classList.remove("noDisplay");
+        //  questions.style.display = 'none';
+        submitButton.style.display = 'none';
+        restartButton.classList.remove('noDisplay');
+    }
+
+    function correctedQuizz(){
+        for( let i=0;i<questionNumber;i++){
+            if(document.querySelectorAll(`.reponse${i}`).length===0){
+                createNewQuestion(i,false);
+            }
+            for( let j=0;j<4;j++){
+                if(document.querySelectorAll(`.reponse${i}`)[j].nextElementSibling.textContent=== quizQuestions[i].choixMultiple[quizQuestions[i].reponseCorrecte]){
+                    document.querySelectorAll(`.reponse${i}`)[j].parentElement.style.backgroundColor = "#40ac449d";
+
+                };
+            };
+        }
+    };
+    function stopTimer(){
+        clearInterval(tim);
+
+    }
+    function submitWrapper(){
+        calcScore();
+        displayScore();
+        correctedQuizz();
+        stopTimer();
+        colorDivs();
+    }
+        submitButton.addEventListener("click",submitWrapper);
+        restartButton.addEventListener("click",()=>{
+            window.location.reload();
+        });
+        //coloration des divs lorsque le label est cliqué
+       function colorDivs(){
+             Array.from(document.querySelectorAll('input')).map((input)=>{
+                
+                input.parentElement.addEventListener("click",()=>{
+                input.checked = true;
+            });
+            });
+         
+        
+       }
+   </script>
+</body>
+</html>
